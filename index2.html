@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#37003C">
+<title>Nyttårsfantasy 2026/27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--pu:#37003C;--pu-d:#25002A;--pu-m:#520A5A;--gr:#00FF87;--cy:#04F5FF;--ink:#1D0A22;--mu:#6B5E70;--bg:#F1EEF3;--card:#fff;--ln:#E6E0EA;--soft:#F4F0F6;--rd:#E90052;--yc:#FFD60A;--okbg:#DDFBEA;--ok:#006B3C;
+--disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+small{font-size:13px}
+.sp{flex:1;min-width:0}
+.sub{color:var(--mu);font-size:15px;margin:-4px 0 14px}
+
+/* topp */
+.top{background:var(--pu);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 14px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;top:0;right:-30px;width:150px;height:100%;background:linear-gradient(115deg,var(--gr),var(--cy));clip-path:polygon(42% 0,100% 0,100% 100%,0 100%);pointer-events:none}
+.top-in{max-width:720px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.wm{font:800 italic 32px/.9 var(--disp);letter-spacing:-.01em;margin:0}
+.season{display:block;font-size:14px;color:#D8C6DD;margin-top:4px}
+.lo{border:0;background:rgba(55,0,60,.85);color:#fff;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--pu);padding:0 0 10px;box-shadow:0 6px 14px rgba(37,0,42,.18)}
+nav.tabs .in{max-width:720px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+nav.tabs .in::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:0;background:transparent;color:#E5D7E9;font-weight:600;font-size:15px;padding:8px 14px;border-radius:99px}
+nav.tabs button[aria-current=page]{background:#fff;color:var(--pu)}
+main{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+
+h2{font:700 26px/1.05 var(--disp);margin:0 0 12px;color:var(--pu)}
+h3{font:700 20px/1.15 var(--disp);margin:22px 0 8px;color:var(--pu)}
+.panel{background:var(--card);border-radius:16px;padding:20px 16px;margin-bottom:14px}
+
+/* knapper og skjema */
+.btn{border:0;border-radius:10px;padding:13px 16px;font-weight:700;font-size:16px;background:var(--pu);color:#fff;line-height:1.2}
+.btn-g{background:var(--gr);color:var(--pu)}
+.btn-o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.btn-l{background:var(--soft);color:var(--pu)}
+.btn-w{width:100%}
+.btn-s{padding:8px 12px;font-size:14px;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.fl{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--mu);margin-bottom:12px}
+input,select,textarea{width:100%;font:16px var(--body);padding:12px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;color:var(--ink);appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus,textarea:focus{border-color:var(--pu);outline:none;box-shadow:0 0 0 3px rgba(55,0,60,.12)}
+.note{background:#FFF4C2;color:#4A3B00;padding:10px 12px;border-radius:10px;font-size:15px;margin:14px 0 0}
+.note.ok{background:var(--okbg);color:var(--ok)}
+
+/* avatarer */
+.av{border-radius:50%;object-fit:cover;object-position:center 30%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#EFE8F2;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ring,var(--pu))}
+.av svg{display:block}
+
+/* forside */
+.hero{background:var(--pu-d);color:#fff;border-radius:18px;padding:22px 16px 16px;margin-bottom:14px}
+.hero-k{margin:0 0 12px;font-weight:600;color:var(--gr)}
+.clock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.clock div{background:var(--pu);border-radius:12px;padding:14px 4px 10px;text-align:center;box-shadow:inset 0 -3px 0 var(--gr)}
+.clock b{display:block;font:700 60px/.95 var(--disp);font-variant-numeric:tabular-nums}
+.clock span{font-size:14px;color:#D2BFD8}
+.livebox{background:var(--pu);border-radius:12px;padding:16px;box-shadow:inset 0 -3px 0 var(--gr)}
+.arena{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none}
+.arena span{display:block;font-size:13px;color:#D2BFD8}
+.arena b{display:block;font:700 21px/1.1 var(--disp)}
+.arena svg{flex:none}
+.livebox b{font:800 italic 42px/1 var(--disp);display:block}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.facts div{padding:14px 4px 12px;text-align:center}
+.facts div+div{border-left:1px solid var(--ln)}
+.facts b{display:block;font:700 26px/1 var(--disp);color:var(--pu)}
+.facts span{font-size:13px;color:var(--mu)}
+.news{list-style:none;margin:0;padding:0}
+.news li+li{border-top:1px solid var(--ln)}
+.news button{display:flex;gap:14px;align-items:center;width:100%;background:none;border:0;padding:12px 0;text-align:left}
+.news b{font:600 19px/1.15 var(--disp);color:var(--ink)}
+.ready{display:flex;flex-wrap:wrap;gap:14px 12px}
+.ready figure{margin:0;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600;width:56px;text-align:center}
+.ready figure.no{opacity:.35}
+
+/* spillerkort */
+.jump{display:flex;gap:12px;overflow-x:auto;margin:0 -16px 10px;padding:4px 16px 10px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:none;border:0;background:none;display:grid;justify-items:center;gap:7px;font-size:13px;font-weight:600;padding:2px}
+.pc{background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:16px;scroll-margin-top:72px}
+.pc-h{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:20px 16px 18px 20px;background:linear-gradient(135deg,var(--pu) 0%,var(--pu-m) 100%);color:#fff;position:relative}
+.pc-h::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.pc-ph{border:0;background:none;padding:0;border-radius:50%}
+.pc-id h2{color:#fff;font:800 italic 36px/.92 var(--disp);margin:3px 0 5px}
+.pc-nat{font-size:14px;color:#E2D2E6}
+.pc-pos{font-size:15px;color:var(--gr);font-weight:600;line-height:1.25}
+.price{display:inline-block;margin-top:8px;background:var(--gr);color:var(--pu);font:700 19px/1 var(--disp);padding:6px 9px 5px;border-radius:7px;white-space:nowrap}
+.flag{display:flex;gap:8px;align-items:center;padding:10px 16px 10px 20px;font-size:14px;font-weight:600;line-height:1.3}
+.flag::before{content:"!";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:rgba(0,0,0,.15)}
+.flag-y{background:var(--yc);color:#3B2F00}.flag-o{background:#FF9A3D;color:#3A1700}.flag-r{background:var(--rd);color:#fff}
+.pc-b{padding:18px 16px 20px 20px}
+.pc-stats{display:grid;gap:4px;align-items:center;margin-bottom:6px}
+@media(min-width:560px){.pc-stats{grid-template-columns:190px 1fr;gap:18px}}
+.radar{justify-self:center}
+.st{display:grid;grid-template-columns:124px 1fr 24px;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.st.alc{border-top:1px dashed var(--ln);margin-top:6px;padding-top:11px}
+.sb{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.sb i{display:block;height:100%;background:var(--pu);border-radius:99px}
+.sb i.hi{background:linear-gradient(90deg,var(--gr),var(--cy))}
+.sb i.lo{background:var(--rd)}
+.st b{font:700 20px/1 var(--disp);text-align:right;font-variant-numeric:tabular-nums}
+.lead{margin:0;max-width:66ch;line-height:1.6}
+.verdict{margin:16px 0 0;padding:12px 14px;background:#F2FFF8;border-left:4px solid var(--gr);border-radius:0 10px 10px 0;font-weight:500}
+.verdict span{display:block;font:700 18px var(--disp);color:var(--pu);margin-bottom:2px}
+.own{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.own div{background:var(--soft);border-radius:10px;padding:10px;text-align:center}
+.own b{display:block;font:700 22px/1 var(--disp);color:var(--pu)}
+.own span{font-size:12px;color:var(--mu)}
+
+/* bane */
+.pitch{position:relative;border-radius:14px;overflow:hidden;padding:30px 6px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-items:start;background:repeating-linear-gradient(180deg,#1D8A46 0 38px,#22984F 38px 76px)}
+.pitch::before{content:"";position:absolute;left:50%;top:-2px;width:58%;height:64px;transform:translateX(-50%);border:2px solid rgba(255,255,255,.35);border-top:0}
+.pitch::after{content:"";position:absolute;left:50%;bottom:-62px;width:124px;height:124px;transform:translateX(-50%);border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.pitch .half{position:absolute;left:0;right:0;bottom:0;border-top:2px solid rgba(255,255,255,.35)}
+.slot{position:relative;z-index:1;display:grid;justify-items:center;gap:8px;text-align:center;min-width:0}
+.sl-av{position:relative;border:0;background:none;padding:0;border-radius:50%}
+.arm{position:absolute;right:-6px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:800 15px/26px var(--disp);box-shadow:0 0 0 2px #fff}
+.plate{display:grid;width:100%;max-width:104px;border-radius:6px;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.plate b{background:#fff;color:var(--ink);font:700 16px/1.2 var(--disp);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate small{background:var(--pu);color:#fff;font-size:12px;padding:2px 6px;font-weight:600}
+.empty .plate b{background:rgba(255,255,255,.85);color:var(--mu);font-weight:600}
+.empty .plate small{background:rgba(55,0,60,.6)}
+.capbtn{border:0;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;background:rgba(0,0,0,.28);color:#fff}
+.capbtn.on{background:var(--ink);box-shadow:0 0 0 2px var(--gr)}
+
+/* laguttak */
+.mt{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mu)}
+.mt b{font:700 26px var(--disp);color:var(--pu)}
+.mt b.neg{color:var(--rd)}
+.mbar{height:10px;background:var(--soft);border-radius:99px;margin:6px 0 14px;overflow:hidden}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--cy));border-radius:99px}
+.mbar i.over{background:var(--rd)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--mu)}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.ok::before{content:"✓ "}
+.pick{list-style:none;margin:0;padding:0}
+.pick li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 8px;margin:0 -8px;border-top:1px solid var(--ln);border-radius:10px}
+.pick li.on{background:#EFFFF6;border-top-color:transparent}
+.pick li.on+li{border-top-color:transparent}
+.pick li.me{opacity:.5}
+.pk-p{display:flex;gap:14px;align-items:center;border:0;background:none;padding:0;text-align:left;min-width:0}
+.pk-p b{display:block;font:700 19px/1.1 var(--disp)}
+.pk-p small{display:block;color:var(--mu)}
+.mini{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px;margin-top:3px}
+.mini.y{background:var(--yc);color:#3B2F00}.mini.o{background:#FF9A3D;color:#3A1700}.mini.r{background:var(--rd);color:#fff}
+.pk-pr{font:700 18px var(--disp);color:var(--pu)}
+.add{width:40px;height:40px;border-radius:50%;border:0;background:var(--gr);color:var(--pu);font:600 26px/1 var(--body);display:grid;place-items:center;padding:0 0 3px}
+.add.rm{background:#FFE3EC;color:var(--rd)}
+.tag{font-size:12px;font-weight:700;color:var(--mu);padding:5px 9px;border:1.5px solid var(--ln);border-radius:99px}
+.savebar{position:sticky;bottom:0;z-index:10;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(241,238,243,0),var(--bg) 35%)}
+.claim{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.claim button{border:1.5px solid var(--ln);background:#fff;border-radius:14px;padding:14px 6px 12px;display:grid;justify-items:center;gap:8px;font:700 18px var(--disp)}
+
+/* tabeller og logg */
+.tbl{padding:0;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:600;color:#E2D2E6;background:var(--pu);text-align:right;padding:10px 8px}
+th.l{text-align:left}
+td{padding:12px 8px;border-top:1px solid var(--ln);text-align:right;font-size:16px}
+td.tm{text-align:left}
+td.tm b{display:block;font:700 19px/1.1 var(--disp)}
+td.tm small{color:var(--mu)}
+td.rk{font:700 20px var(--disp);color:var(--pu);text-align:center;width:40px}
+td.tot{font:700 22px var(--disp);color:var(--pu)}
+tr.first td{background:#F2FFF8}
+tr.first td.rk{box-shadow:inset 4px 0 0 var(--gr)}
+tbody tr{cursor:pointer}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:50px 14px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--ln)}
+.feed li:first-child{border-top:0}
+.feed time{font:600 17px var(--disp);color:var(--mu);font-variant-numeric:tabular-nums}
+.feed.ind li{grid-template-columns:28px auto 1fr auto}
+.feed.ind .rk{font:700 20px var(--disp);color:var(--pu);text-align:center}
+.k{width:12px;height:16px;border-radius:2px;display:inline-block;flex:none}
+.k-y{background:var(--yc)}.k-r{background:var(--rd)}
+.k-o{background:var(--gr);border-radius:50%;width:12px;height:12px}
+.k-c{background:var(--cy);border-radius:50%;width:12px;height:12px}
+.k-x,.k-h,.k-g{background:var(--pu);border-radius:50%;width:10px;height:10px}
+.pts{font:700 17px var(--disp);padding:4px 8px;border-radius:6px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.pts.p{background:var(--okbg);color:var(--ok)}.pts.n{background:#FFE3EC;color:#A3003A}
+.st-chip{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--mu)}
+.st-chip.approved{background:var(--okbg);color:var(--ok)}.st-chip.rejected{background:#FFE3EC;color:#A3003A}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}
+.list li:first-child{border-top:0}
+.list small{display:block;color:var(--mu)}
+
+/* regelverk */
+.rules details{border-top:1px solid var(--ln)}
+.rules summary{display:grid;grid-template-columns:14px 1fr auto 14px;gap:12px;align-items:center;padding:13px 0;font-weight:600;cursor:pointer;list-style:none}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:translateY(-2px) rotate(45deg);justify-self:center}
+.rules details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.rb{padding:0 0 16px 26px;font-size:15px;color:#3A2B40;line-height:1.55}
+.rb p{margin:0 0 8px}
+.rb .lim{font-size:14px;color:var(--mu);margin:0}
+
+/* admin */
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.evb{border:0;border-radius:10px;padding:10px;text-align:left;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;background:var(--soft);color:var(--ink);line-height:1.25}
+.evb b{font:700 17px/1 var(--disp)}
+.evb.ky{background:#FFF3B3}.evb.kr{background:#FFD9E5}.evb.ko{background:var(--okbg)}.evb.kc{background:#D9FDFF}
+
+/* dialog og innlogging */
+dialog{border:0;padding:0;border-radius:20px;width:min(94vw,560px);max-height:88vh;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(20,0,25,.65)}
+dialog .pc{margin:0;border-radius:0}
+.close{position:sticky;top:10px;float:right;margin:10px 10px -46px 0;z-index:5;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;font-size:22px;line-height:1}
+.bigph img{display:block;width:100%;height:auto}
+.bigph p{margin:0;padding:12px 16px;font:700 22px var(--disp);color:var(--pu)}
+.login{max-width:440px;margin:8px auto 0}
+.err{background:#FFE3EC;color:#A3003A;padding:10px 12px;border-radius:10px;font-size:15px;margin-top:12px}
+@media(max-width:380px){.clock b{font-size:50px}.pc-id h2{font-size:30px}.claim{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:no-preference){.pick li,.add,.capbtn{transition:background-color .15s}}
+</style></head><body>
+<header class="top"><div class="top-in"><div><p class="wm">Nyttårsfantasy</p><span class="season">Sesong 2026/27</span></div><button class="lo" id="lo" onclick="uid?logout():go('Mitt lag')">Logg inn</button></div></header>
+<nav class="tabs" aria-label="Faner"><div class="in" id="nav"></div></nav>
+<main id="m"></main>
+<dialog id="dlg"></dialog>
+<script>
+const P=[
+{id:"mic",na:"NO",n:"Michael",f:"🇳🇴",pr:8.5,av:100,ty:"Playmaker",c:"#7b1e3a",r:[8,7,7,8,9,8],s:"Offensivt orientert allrounder som spiller med en svært høy forsvarslinje. Risikovilligheten skaper gode målsjanser, men etterlater store rom bak. Både han og Marit har hjemmebanefordel på arenaen der sesongåpningen finner sted. Han er også kveldens VAR-dommer, og habilitetsspørsmålet er allerede reist, selv om forbundet fastholder full tillit til dommerteamet. Kreativiteten og initiativet er på høyt nivå, og alkoholtoleransen (8/10) gjør at han tåler et langt løp uten å miste strukturen. Svakhetene er den høye linjen, risikoen for kontringer og en tendens til å bli for involvert i egne dommeravgjørelser.",v:"Solid investering, men spilleren opererer selv VAR-rommet. Ekstern habilitetskontroll kan bli nødvendig."},
+{id:"mar",na:"NO",n:"Marit",f:"🇳🇴",pr:8.0,av:100,ty:"Defensiv bauta",c:"#efe6cf",r:[8,9,3,8,7,7],s:"Utadvendt, fornuftig og taktisk balansert spiller med en sjelden evne til å kombinere offensivt initiativ med defensiv disiplin. Både hun og Michael har hjemmebanefordel på arenaen der sesongåpningen finner sted. Mens Michael gjerne sender hele laget i angrep, sørger hun for at noen faktisk står igjen i forsvar. Hun har lav kortfare, et stabilt prestasjonsnivå og solid alkoholtoleranse (7/10). Hun kan bli opptatt med organisatoriske oppgaver på hjemmebanen og tar sjelden unødvendige sjanser.",v:"En av markedets tryggeste investeringer. Stabil avkastning fremfor kaos."},
+{id:"oll",na:"SE",n:"Olle",f:"🇸🇪",pr:8.5,av:100,ty:"Boks-til-boks-midtbanespiller",c:"#f2c200",r:[8,9,6,10,7,8],s:"Erfaren spiller med flere sesonger på øverste nivå, kjent for kalkulert spill, god kampforståelse og imponerende disponering av egne krefter. Han og Johanna har en historikk med å holde ut hele kampen, og er ofte fortsatt på banen i sluttspillet når mindre rutinerte spillere har mistet strukturen. Olle lar seg sjelden stresse av et tidlig baklengsmål, for han vet at kampen ikke avgjøres i første omgang. Eksepsjonell stamina (10/10) og høy alkoholtoleranse (8/10) gjør ham farlig i kampens siste fase. Han kan oppleves som noe kalkulert, har moderat overraskelsesmoment og litt større kortfare enn Johanna.",v:"Naturlig premiumvalg for langsiktige managere. Farlig i kampens siste fase."},
+{id:"joh",na:"SE",n:"Johanna",f:"🇸🇪",pr:8.5,av:100,ty:"Playmaker",c:"#1f4fd8",r:[9,9,4,10,8,7],s:"Johanna har mye av den samme taktiske kvaliteten og utholdenheten som Olle, men med ekstra sjarm og bedre defensiv kontroll. Hun har evnen til å snike seg ut av situasjoner der andre spillere ville fått gult kort. Elegant spillestil, høyt offensivt potensial og svært god stamina gjør henne til en av markedets mest komplette spillere. Hun forventes å være like konkurransedyktig i det 90. minutt som ved avspark, og alkoholtoleransen (7/10) holder jevnt gjennom hele kvelden. Premiumprisen og begrenset historikk på denne arenaen er de eneste reelle minuspunktene.",v:"Sterk kapteinskandidat. Offensiv produksjon pluss defensiv kontroll."},
+{id:"seb",na:"SE",n:"Sebastian",f:"🇸🇪",pr:7.5,av:100,ty:"Kreativ ving",c:"#7a2bb5",r:[9,5,6,7,10,7],s:"Kreativ formspiller som på sine beste dager spiller på verdensklassenivå. Sebastian har et naturlig ønske om å underholde publikum og kan lage øyeblikk som endrer hele kampbildet. Preseason har vært preget av varierende prestasjoner, så speiderne vet ikke hvilken versjon som møter opp til sesongåpningen. På en god dag er han kraftig underpriset, på en dårlig dag kan han være usynlig i lange perioder. Defensiv struktur er ikke hans styrke, men underholdningsverdien er stor, og alkoholtoleransen (7/10) tåler et langt løp. En klassisk differensial.",v:"Potensielt sesongens største budsjettkupp. Klassisk differensial."},
+{id:"dav",na:"SE",n:"David",f:"🇸🇪",pr:8.0,av:100,ty:"Målscorer",c:"#111",r:[10,4,7,3,8,6],s:"Notorisk målscorer med eksplosivt offensivt instinkt, historisk i stand til å samle betydelige poengmengder på kort tid. Utfordringen er kampdisponeringen: han åpner i et tempo selv de mest erfarne sliter med å følge, før han plutselig kan forsvinne ned spillertunnelen lenge før fulltid. Årets preseason har foregått bak lukkede dører, og det foreligger lite informasjon om fysisk form, restitusjon og kampplan. Klubbens medisinske apparat har ikke ønsket å kommentere saken. Stamina på 3/10 og alkoholtoleranse på 6/10 gjør tidlig bytte til en reell risiko, men oppsiden er stor og uforutsigbar.",v:"Kan avgjøre ligaen i første omgang. Spørsmålet er hva som er igjen på tanken etterpå."},
+{id:"vic",na:"SE",n:"Victor",f:"🇸🇪",pr:8.5,av:75,ty:"Offensiv midtbanespiller",c:"#f26a00",w:"75% chance of playing – Personal reasons.",r:[9,6,7,9,8,7],s:"Davids fetter, med mange av de samme offensive kvalitetene, men betydelig større motor. Victor har bare én tidligere kamp på Oslo-banen, der han ifølge rapportene trivdes svært godt. De fleste av kveldens deltakere har begrenset kjennskap til ham, noe som gjør scoutingen utfordrende og gir ham et stort overraskelsesmoment. Han er vanskelig å analysere defensivt, men god stamina (9/10) og alkoholtoleranse (7/10) tyder på at han holder ut. En endelig bekreftelse på tilgjengelighet avventes fortsatt.",v:"Risikabel investering med stor oppside. Mangelen på scoutingdata kan gjøre ham til kveldens differensial."},
+{id:"ale",na:"NO",n:"Alexandra",f:"🇳🇴",pr:7.5,av:50,ty:"Pressspiller",c:"#e86aa6",w:"50% chance of playing – Personal reasons. Unknown return date.",r:[9,8,8,8,8,0],s:"Svært verbal og spillevillig offensiv spiller, kjent for høyt press, raske replikker og lav terskel for å utfordre motspillernes argumentasjon. Hun er nykter under kamp og har derfor gode forutsetninger for å holde taktisk oversikt når andre begynner å miste strukturen. Hun er nylig forlovet med Jonas, og de utgjør Nesodden-duoen, med stort offensivt potensial, men begge kan havne i intense dueller med motspillere. Hun er heller ikke fremmed for å be om VAR-gjennomgang hvis hun mener en kommentar er på feil side av regelverket. Alkoholtoleranse er satt til 0/10, og tilgjengeligheten er usikker.",v:"Potensielt budsjettkupp med klart kampbilde, hvis hun blir spilleklar."},
+{id:"jon",na:"NO",n:"Jonas",f:"🇳🇴",pr:8.0,av:100,ty:"Spiss",c:"#1b7a3d",r:[9,4,10,6,8,7],s:"Barndomskamerat av Michael og en erfaren kjenning av hjemmelagets spillestil. Jonas er nylig forlovet med Alexandra, og de bor på Nesodden. Duoen representerer en kompromissløs offensiv tilnærming med potensial for både scoringer og kort. Han er kjent for å oppsøke situasjoner, falle relativt lett i feltet og ha sterke meninger om dommeravgjørelser. Psykologisk er han særlig avhengig av en god kampåpning, og slipper han inn flere tidlige mål kan det bli krevende for trenerteamet å få ham tilbake i riktig mental kampmodus. Alkoholtoleransen (7/10) er solid, men aggresjonen (10/10) gir ekstrem kortfare.",v:"Ligaens mest volatile investering: tosifret poengfangst eller diskusjon med VAR."}];
+const K=["Offensivitet","Forsvar","Aggresjon","Stamina","Kreativitet","Alkoholtoleranse"];
+const EV=[["o1","Intim/selvutleverende historie",4,"o",1],["o2","Pinlig innrømmelse ingen visste",3,"o",1],["o3","Improvisert tale",3,"o",1],["o4","Original felles skål",2,"o",1],["o5","Drink tre andre drikker opp",3,"o",1],["o6","Gjennombruddspasninger",2,"o",99,15],["o7","Moralpoeng",3,"o",1],
+["y2","Snikskryt",-2,"y",3],["y3","Initierer samtale om egen jobb",-2,"y",3],["y4","Overdriver historie",-2,"y",3],["y5","Forklarer egen vits",-2,"y",3],["y7","Avbryter svar med spørsmål",-2,"y",3],["y8","Skråsikker påstand motbevist",-3,"y",3],["y9","Andres pinlige historie",-3,"y",3],["y10","Åpenbart dårlig taper",-3,"y",3],
+["r1","Knuser glass",-4,"r",99],["r2","Søler mat eller drikke",-3,"r",99],["r3","Avslørt i bevisst løgn",-4,"r",99],["r4","Jukser i konkurranse",-5,"r",99],["r5","Ødelegger noe hos verten",-5,"r",99],
+["c1","Konkurranse: 1. plass",5,"c",99],["c2","Konkurranse: 2. plass",3,"c",99],["c3","Konkurranse: 3. plass",2,"c",99],["c4","Konkurranse: fullført",1,"c",99],["cx","Egendefinert",0,"x",9999],["hu","Såret av kommentar",-2,"h",99]];
+const E=Object.fromEntries(EV.map(e=>[e[0],e]));
+const DM={o1:"Du deler en intim eller selvutleverende historie om deg selv, frivillig. Bare at det er gjort registreres, aldri innholdet.",o2:"Du innrømmer noe pinlig om deg selv som ingen rundt bordet visste fra før.",o3:"En improvisert tale til selskapet, uten manus eller forberedelse.",o4:"Du tar initiativ til en felles skål med en original begrunnelse, ikke bare «skål».",o5:"Du lager en alkoholholdig drink som minst tre andre frivillig vil smake, og som de drikker opp. Gjelder ikke alkoholfrie drinker. Ingen skal presses til å drikke.",o6:"Du får andre til å drikke mer, enten ved å fylle glasset deres eller på andre kreative måter hjelpe en annen deltaker med konsum. Det teller bare når mottakeren selv vil ha det, og alkoholfritt kan fylles på like godt. Gir 2 poeng, og kan ikke registreres oftere enn én gang per 15 minutter per spiller.",o7:"Du hever hele gruppens moral med en kommentar eller en hendelse, for eksempel en oppmuntring, en vits som løfter stemningen eller noe som får alle til å le sammen. Det må merkes i hele selskapet, ikke bare hos én person.",y2:"Du skryter av deg selv på en lur og indirekte måte, uten at noen har spurt.",y3:"Du tar selv initiativ til en samtale om din egen jobb, uten at noen har bedt om det.",y4:"Noen avslører at du overdriver en historie.",y5:"Du må forklare din egen vits.",y7:"Du stiller et spørsmål og avbryter svaret.",y8:"Du kommer med en skråsikker påstand som blir motbevist.",y9:"Du forteller andres pinlige historier uten tillatelse.",y10:"Du er åpenbart en dårlig taper.",r1:"Du knuser et glass.",r2:"Du søler mat eller drikke, på deg selv, på andre eller på omgivelsene.",r3:"Du blir avslørt i en bevisst løgn.",r4:"Du jukser i en konkurranse.",r5:"Du ødelegger noe hos verten.",c1:"Første plass i en Gameweek Challenge.",c2:"Andre plass i en Gameweek Challenge.",c3:"Tredje plass i en Gameweek Challenge.",c4:"Du fullførte konkurransen uten å havne på pallen."};
+const DD={o:"Må godkjennes av et flertall av de andre deltakerne. Ved tvil avgjøres det ved avstemning, og ved stemmelikhet gis ikke poengene. Ingen kan gi seg selv poeng, og iscenesatte hendelser godkjennes ikke.",y:"Må bekreftes av minst to andre deltakere. Ved tvil avgjøres det ved avstemning, og ved stemmelikhet gis ikke kortet.",r:"Må bekreftes av minst to andre deltakere. Ved tvil avgjøres det ved avstemning, og ved stemmelikhet gis ikke kortet. Rødt kort gir ikke utvisning.",c:"Administrator registrerer plasseringen fra konkurransen. Delt plassering gir samme poeng og neste plassering forskyves. I lagkonkurranser får alle på laget samme poeng. Protester avgjøres ved avstemning."};
+const GR=[["Budsjett","Laget må koste maks £24m. Lag over grensen kan ikke lagres, og ugyldige lag utelates når administrator publiserer ligaen. Prisene i speiderrapporten ved låsing gjelder."],["Kaptein","Kapteinen må være en av dine tre spillere. Kapteinens poeng, positive som negative, telles én ekstra gang."],["Du kan ikke velge deg selv","Før du setter opp laget, velger du ditt eget navn. Den spilleren kan du aldri velge, og databasen avviser lag som inneholder deg selv. Har noen valgt feil navn, retter administrator det før avspark."],["Poengformel","Totalt = egne poeng + poengene til dine tre spillere + kapteinens poeng én ekstra gang. Ratinger og tilgjengelighet brukes aldri i poengene."],["Tilgjengelighet og uteblivelse","Prosentene er veiledende. Bekreftes en spiller ute før avspark, kan du endre laget. Uteblir en spiller etter låsing, får han eller hun null poeng, og det er ingen bytter."],["VAR og tvilstilfeller","Alle kan melde inn hendelser. De havner i en kø til de godkjennes eller avvises. Tvil avgjøres ved avstemning blant de andre deltakerne, og administrator registrerer bare avgjørelsen. Gjelder saken Michael selv, avgjør de andre."],["Landkvote","Laget må ha minst én spiller fra Sverige og minst én fra Norge. Lag som ikke oppfyller kravet kan ikke lagres."],["Spillerbytte","Fra kl. 22:00 kan alle bytte ut én spiller, én gang. Det nye laget må fortsatt følge budsjett, landkvote og kravet om at du ikke kan velge deg selv. Spilleren du bytter ut beholder poengene han eller hun hadde fram til byttet, og den nye spilleren teller fra byttet. Hvis kapteinen byttes ut, blir den nye spilleren kaptein fra byttet."],["Foreslå poeng","Alle kan foreslå poeng til seg selv eller andre med fritekst og et antall poeng fra -10 til 10. Forslaget havner i køen og går ikke inn i livepoeng før Michael har godkjent det. Gjelder forslaget Michael selv, avgjør de andre deltakerne, og Michael registrerer bare avgjørelsen."],["Såret av kommentar","Alle kan når som helst påberope seg å ha blitt såret av en annens kommentar. Det gir minus 2 poeng til den som sårer, og må godkjennes av Michael på samme måte som andre forslag. Hver deltaker kan påberope seg dette bare én gang i løpet av kvelden."],["Poenglikhet","1) Flest egne konkurransepoeng. 2) Færrest egne gule og røde kort totalt. 3) Delt plassering."],["Frivillighet","Personlige avsløringer er frivillige. Alkoholfrie alternativer teller likt (unntatt drinkregelen), det gis ingen poeng for å presse noen (gjennombruddspasninger teller bare når mottakeren selv vil ha det), og ingen straffes for pauser eller grenser."],["Fulltid og regelendringer","Ingen nye hendelser etter 00:00, men administrator kan behandle utestående VAR-saker. Regelendringer krever flertall og gjelder ikke bakover."]];
+let uid=null,isOwner=false,tab="Oversikt",S={},evs=[],pub=null,vars=[],asg={},people=[],draft={name:"",me:"",picks:[],cap:""},msg="",msgOk=false,PH={},phInfo="Ikke lastet ennå.";
+const $=id=>document.getElementById(id),pl=id=>P.find(p=>p.id==id)||{id,n:"?",c:"#999",r:[0,0,0,0,0,0],f:"",pr:0,ty:""};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sg=n=>(n>0?"+":n<0?"−":"")+Math.abs(n);
+const pad=n=>String(n).padStart(2,"0");
+const KO=()=>new Date(S.kickoff||"2026-12-31T18:00:00+01:00");
+const locked=()=>!!S.locked||Date.now()>=KO();
+const liveNow=()=>!!S.published||Date.now()>=KO();
+const avOf=p=>S.av&&S.av[p.id]!=null?S.av[p.id]:p.av;
+const out=id=>(S.out||[]).includes(id);
+const hm=t=>new Date(t).toLocaleTimeString("nb-NO",{timeZone:"Europe/Oslo",hour:"2-digit",minute:"2-digit"});
+const natName=p=>p.nat||(p.na=="NO"?"Norge":p.na=="SE"?"Sverige":"");
+const nameOf=u=>(people.find(x=>x.uid==u)||{}).name||"Ukjent";
+const evLabel=e=>e.type=="cx"?esc(e.txt||"Egendefinert"):E[e.type]?E[e.type][1]:esc(e.type);
+const evKind=t=>t=="cx"?"x":E[t]?E[t][3]:"x";
+
+function shirt(c,s){return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 4 4 10l4 8 4-2v20h16V16l4 2 4-8-9-6c-1 4-4 5-7 5s-6-1-7-5z" fill="${c}" stroke="rgba(0,0,0,.25)"/></svg>`}
+function av(p,s=44){return PH[p.id]?`<img class="av" src="${PH[p.id]}" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px;--ring:${p.c}">`:`<span class="av" style="width:${s}px;height:${s}px;--ring:${p.c}">${shirt(p.c,Math.round(s*.66))}</span>`}
+function radar(r,sz=180){const c=sz/2,R=sz*.33,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[(c+Math.cos(a)*R*v/10).toFixed(1),(c+Math.sin(a)*R*v/10).toFixed(1)]},ix=[0,1,2,3,4];
+const ring=l=>`<polygon points="${ix.map(i=>pt(i,l).join(",")).join(" ")}" fill="${l==10?"#F6F2F8":"none"}" stroke="#DDD3E2"/>`;
+const ax=ix.map(i=>`<line x1="${c}" y1="${c}" x2="${pt(i,10)[0]}" y2="${pt(i,10)[1]}" stroke="#DDD3E2"/>`).join("");
+const lb=["OFF","FOR","AGG","STA","KRE"].map((k,i)=>{const[x,y]=pt(i,13);return `<text x="${x}" y="${(+y+4).toFixed(1)}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="13" fill="#6B5E70">${k}</text>`}).join("");
+const dots=ix.map(i=>{const[x,y]=pt(i,r[i]);return `<circle cx="${x}" cy="${y}" r="3" fill="#37003C"/>`}).join("");
+return `<svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" role="img" aria-label="Radardiagram">${ring(10)}${ring(5)}${ax}<polygon points="${ix.map(i=>pt(i,r[i]).join(",")).join(" ")}" fill="rgba(0,255,135,.4)" stroke="#37003C" stroke-width="2" stroke-linejoin="round"/>${dots}${lb}</svg>`}
+function bars(r){return `<div>${r.map((v,i)=>`<div class="st${i==5?" alc":""}"><span>${K[i]}</span><div class="sb"><i class="${v>=9?"hi":v<=3?"lo":""}" style="width:${Math.max(v*10,2)}%"></i></div><b>${v}</b></div>`).join("")}</div>`}
+function warn(p){const a=avOf(p);if(out(p.id))return `<div class="flag flag-r">Ute – bekreftet utilgjengelig</div>`;if(a<100)return `<div class="flag ${a<=50?"flag-o":"flag-y"}">${esc(p.w||a+"% chance of playing")}</div>`;return ""}
+function mini(p){const a=avOf(p);if(out(p.id))return `<span class="mini r">Ute</span>`;if(a<100)return `<span class="mini ${a<=50?"o":"y"}">${a} %</span>`;return ""}
+function scout(p,extra=""){return `<article class="pc" id="pc-${p.id}"><header class="pc-h" style="--c:${p.c}"><button class="pc-ph" onclick="photo('${p.id}')" aria-label="Vis bilde av ${p.n}">${av(p,92)}</button><div class="pc-id"><div class="pc-nat">${p.f} ${natName(p)}</div><h2>${p.n}</h2><div class="pc-pos">${p.ty}</div><span class="price">£${p.pr.toFixed(1)}m</span></div></header>${warn(p)}
+<div class="pc-b"><div class="pc-stats"><div class="radar">${radar(p.r)}</div>${bars(p.r)}</div><h3>Scout Report</h3><p class="lead">${esc(p.s)}</p><blockquote class="verdict"><span>Fantasy Verdict</span>${esc(p.v)}</blockquote>${extra}</div></article>`}
+function pitch(picks,cap,ed){return `<div class="pitch"><div class="half"></div>${[0,1,2].map(i=>{const id=picks[i];if(!id)return `<div class="slot empty">${shirt("rgba(255,255,255,.3)",64)}<span class="plate"><b>Tom plass</b><small>Velg nedenfor</small></span></div>`;const p=pl(id),c=id==cap;
+return `<div class="slot"><button class="sl-av" onclick="prof('${id}')" aria-label="Profil for ${p.n}">${av(p,66)}${c?`<i class="arm">C</i>`:""}</button><span class="plate"><b>${p.n}</b><small>£${p.pr.toFixed(1)}m</small></span>${ed?`<button class="capbtn${c?" on":""}" onclick="setCap('${id}')">${c?"Kaptein":"Gjør til kaptein"}</button>`:""}</div>`}).join("")}</div>`}
+function own(pid){return evs.filter(e=>e.pid==pid).reduce((a,e)=>a+e.pts,0)}
+function ownBy(pid,k){return evs.filter(e=>e.pid==pid&&evKind(e.type)==k).reduce((a,e)=>a+e.pts,0)}
+const evsOf=(pid,f)=>evs.filter(e=>e.pid==pid&&f(e.t)).reduce((a,e)=>a+e.pts,0);
+function tscore(t){const at=t.swap_at?Date.parse(t.swap_at):null,orig=t.orig_picks||t.picks,oc=t.orig_cap||t.cap,pre=at?x=>x<at:()=>true,post=x=>x>=at;
+const pp=orig.reduce((a,q)=>a+evsOf(q,pre),0)+(at?t.picks.reduce((a,q)=>a+evsOf(q,post),0):0),cb=evsOf(oc,pre)+(at?evsOf(t.cap,post):0),o=own(t.me);return{o,pp,cb}}
+function table(){return (pub?.teams||[]).map(t=>{const{o,pp,cb}=tscore(t);return{...t,o,pp,cb,tot:o+pp+cb,cp:ownBy(t.me,"c"),cards:evs.filter(e=>e.pid==t.me&&"yr".includes(evKind(e.type))).length}}).sort((a,b)=>b.tot-a.tot||b.cp-a.cp||a.cards-b.cards)}
+function cost(){return draft.picks.reduce((a,i)=>a+pl(i).pr,0)}
+const NEWS=[["Usikkerhet rundt Victors tilgjengelighet før sesongåpningen","vic"],["Sebastian kan bli sesongens store budsjettkupp","seb"],["Spørsmål rundt VAR-dommerens habilitet på hjemmebane","mic"],["Preseason bak lukkede dører: hvor står David?","dav"],["Nesodden-duoen med offensiv tilnærming","jon"],["Svensk utholdenhet kan bli avgjørende","oll"]];
+const opts=(f=()=>true)=>P.filter(f).map(p=>`<option value="${p.id}">${p.n}</option>`).join("");
+const evOpts=()=>[["o","Offensive prestasjoner"],["y","Gule kort"],["r","Røde kort"],["c","Konkurranser"]].map(([k,t])=>`<optgroup label="${t}">${EV.filter(e=>e[3]==k).map(e=>`<option value="${e[0]}">${e[1]} (${sg(e[2])})</option>`).join("")}</optgroup>`).join("");
+function lim(e){return e[5]?"Maks 2 poeng per kvarter per spiller.":e[4]>9?"Ingen begrensning per spiller.":"Maks "+e[4]+(e[4]>1?" ganger":" gang")+" per spiller."}
+
+const V={
+Oversikt(){const d=Math.max(0,KO()-Date.now()),dd=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),cl=Object.values(asg);
+return `<section class="hero"><p class="hero-k">${locked()?"Gameweek Live":"Avspark nyttårsaften kl. 18:00"}</p>${locked()?`<div class="livebox"><b>${Date.now()>=new Date("2027-01-01T00:00:00+01:00")?"Full Time":"Kampen er i gang"}</b><span>Følg tabellen og loggen fortløpende.</span></div>`:`<div class="clock" aria-label="Tid til avspark"><div><b>${dd}</b><span>${dd==1?"dag":"dager"}</span></div><div><b>${pad(h)}</b><span>timer</span></div><div><b>${pad(m)}</b><span>min</span></div></div>`}
+<a class="arena" href="https://maps.google.com/?q=Kjels%C3%A5sveien+49L,+Oslo" target="_blank" rel="noopener"><svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.9 11 28 11 28s11-9.1 11-17.2C22 4.8 17.1 0 11 0Z" fill="#00FF87"/><circle cx="11" cy="10.5" r="4" fill="#25002A"/></svg><span class="sp"><span>Arena</span><b>Kjelsåsveien 49L</b></span><span style="font-size:14px;font-weight:600;color:var(--gr)">Kart</span></a>
+<div class="cta">${locked()?`<button class="btn btn-g" onclick="go('Fantasy-ligaen')">Se tabellen</button><button class="btn btn-o" onclick="go('Livepoeng')">Livepoeng</button>`:`<button class="btn btn-g" onclick="go('Mitt lag')">Sett opp ditt lag</button><button class="btn btn-o" onclick="go('Speiderrapport')">Les speiderrapporten</button>`}</div></section>
+<div class="facts"><div><b>£24m</b><span>Budsjett</span></div><div><b>3</b><span>Spillere</span></div><div><b>2×</b><span>Kaptein</span></div><div><b>00:00</b><span>Fulltid</span></div></div>
+<section class="panel"><h2>Siste nytt fra markedet</h2><ul class="news">${NEWS.map(([t,id])=>`<li><button onclick="prof('${id}')">${av(pl(id),44)}<b>${t}</b></button></li>`).join("")}</ul></section>
+<section class="panel"><h2>Registrerte deltakere</h2><p class="sub">${cl.length} av ${P.length} har valgt navn.</p><div class="ready">${P.map(p=>`<figure class="${cl.includes(p.id)?"":"no"}">${av(p,48)}<figcaption>${p.n}</figcaption></figure>`).join("")}</div></section>`},
+"Mitt lag"(){if(!uid)return loginUI();if(!asg[uid]){const taken=Object.values(asg);return `<section class="panel"><h2>Hvem er du?</h2><p class="sub">Velg ditt eget navn før du setter opp laget. Det kan ikke endres etterpå, og du kan ikke velge deg selv.</p><div class="claim">${P.filter(p=>!taken.includes(p.id)).map(p=>`<button onclick="claim('${p.id}')">${av(p,56)}${p.n}</button>`).join("")}</div></section>`}
+return locked()?swapUI():editUI()},
+Speiderrapport(){return `<div class="jump" role="list">${P.map(p=>`<button role="listitem" onclick="$('pc-${p.id}').scrollIntoView({behavior:'smooth'})">${av(p,52)}${p.n}</button>`).join("")}</div>${P.map(p=>scout(p)).join("")}`},
+"Fantasy-ligaen"(){if(!pub)return `<section class="panel"><h2>Fantasy-ligaen</h2><p class="sub" style="margin:0">Alle laguttak holdes hemmelige til avspark kl. 18:00. Da vises tabellen her og oppdateres for hver godkjente hendelse.</p></section>`;const t=table();
+const ind=P.filter(p=>Object.values(asg).includes(p.id)).map(p=>({p,o:own(p.id)})).sort((a,b)=>b.o-a.o);
+return `<section class="panel tbl"><table><thead><tr><th class="l" style="text-align:center">#</th><th class="l">Lag</th><th>Egne</th><th>Lag</th><th>C</th><th>Totalt</th></tr></thead><tbody>${t.map((x,i)=>`<tr class="${i?"":"first"}" onclick="tm(${i})"><td class="rk">${i+1}</td><td class="tm"><b>${esc(x.name)}</b><small>${esc(x.mgr)}</small></td><td>${x.o}</td><td>${x.pp}</td><td>${x.cb}</td><td class="tot">${x.tot}</td></tr>`).join("")||`<tr><td colspan="6" class="tm">Ingen gyldige lag ennå.</td></tr>`}</tbody></table></section>
+<section class="panel"><h2>Spillertabell</h2><p class="sub">Egne poeng for hver deltaker.</p><ol class="feed ind">${ind.map((x,i)=>`<li><span class="rk">${i+1}</span>${av(x.p,36)}<b>${x.p.n}</b><span class="pts ${x.o>=0?"p":"n"}">${x.o}</span></li>`).join("")}</ol></section>`},
+Livepoeng(){const fe=[...evs].sort((a,b)=>b.t-a.t);
+let h=`<section class="panel"><h2>Livepoeng</h2>${fe.length?`<ol class="feed">${fe.map(e=>`<li><time>${hm(e.t)}</time><i class="k k-${evKind(e.type)}"></i><span><b>${pl(e.pid).n}</b> · ${evLabel(e)}</span><span class="pts ${e.pts>=0?"p":"n"}">${sg(e.pts)}</span></li>`).join("")}</ol>`:`<p class="sub" style="margin:0">${locked()?"Ingen hendelser ennå. De dukker opp her så snart Michael har godkjent dem.":"Loggen åpner ved avspark kl. 18:00."}</p>`}</section>`;
+if(!locked())return h;if(!uid)return h+`<section class="panel"><h2>Meld inn</h2><p class="sub">Logg inn under Mitt lag for å melde inn hendelser, foreslå poeng eller si fra at du ble såret.</p><button class="btn btn-g" onclick="go('Mitt lag')">Logg inn</button></section>`;
+const mine=vars.filter(v=>v.by==uid).sort((a,b)=>Date.parse(b.created||0)-Date.parse(a.created||0)),hurt=mine.some(v=>v.type=="hu"&&v.status!="rejected");
+return h+`<section class="panel"><h2>Meld til VAR</h2><p class="sub">For hendelser fra poengsystemet. Du kan ikke melde inn poeng til deg selv her.</p><label class="fl">Spiller<select id="vp">${opts(p=>p.id!=asg[uid])}</select></label><label class="fl">Hendelse<select id="vt">${evOpts()}</select></label><label class="fl">Kommentar (valgfri)<input id="vc" maxlength="140"></label><button class="btn btn-w" onclick="vsend()">Send til VAR</button></section>
+<section class="panel"><h2>Foreslå poeng</h2><p class="sub">Beskriv hva som skjedde og hvor mange poeng du mener det er verdt. Gjelder både deg selv og andre. Michael godkjenner før det teller.</p><label class="fl">Spiller<select id="cp">${opts()}</select></label><label class="fl">Hva skjedde?<input id="ct" maxlength="140"></label><label class="fl">Poeng (−10 til 10)<input id="cn" type="number" inputmode="numeric" min="-10" max="10"></label><button class="btn btn-w" onclick="vcustom()">Send til Michael</button></section>
+<section class="panel"><h2>Jeg ble såret</h2><p class="sub">Gir −2 til den som sa det. Du kan bruke dette én gang i løpet av kvelden.</p>${hurt?`<p class="note" style="margin:0">Du har allerede brukt den.</p>`:`<label class="fl">Hvem såret deg?<select id="hp">${opts(p=>p.id!=asg[uid])}</select></label><button class="btn btn-w" onclick="vhurt()">Meld inn</button>`}</section>
+${mine.length?`<section class="panel"><h2>Dine innmeldinger</h2><ul class="list">${mine.map(v=>`<li><span class="sp"><b>${pl(v.pid).n}</b> · ${v.type=="cx"?esc(v.txt)+" ("+sg(v.pts)+")":E[v.type]?E[v.type][1]:v.type}</span><span class="st-chip ${v.status||""}">${{approved:"Godkjent",rejected:"Avvist"}[v.status]||"Venter"}</span></li>`).join("")}</ul></section>`:""}`},
+Regelverk(){const sec=[["o","Offensive prestasjoner","Plusspoeng for det som løfter kvelden."],["y","Gule kort","Små trekk. Hver type kan gis maks tre ganger per spiller."],["r","Røde kort","Store trekk. Ingen grense, og ingen utvisning."],["c","Konkurransepoeng","Fire Gameweek Challenges i løpet av kvelden."]];
+return sec.map(([k,t,s])=>`<section class="panel rules"><h2>${t}</h2><p class="sub">${s}</p>${EV.filter(e=>e[3]==k).map(e=>`<details><summary><i class="k k-${k}"></i><span>${e[1]}</span><span class="pts ${e[2]>0?"p":"n"}">${sg(e[2])}</span></summary><div class="rb"><p><b>Hva det betyr.</b> ${DM[e[0]]}</p><p><b>Slik avgjøres det.</b> ${DD[k]}</p><p class="lim">${lim(e)}</p></div></details>`).join("")}</section>`).join("")
++`<section class="panel rules"><h2>Spilleregler</h2><p class="sub">Trykk på en regel for å lese mer.</p>${GR.map(g=>`<details><summary><i class="k k-g"></i><span>${g[0]}</span><span></span></summary><div class="rb"><p>${g[1]}</p></div></details>`).join("")}</section>`},
+Administrasjon(){const q=vars.filter(v=>(v.status||"pending")=="pending");
+return `<section class="panel"><h2>VAR-kø</h2>${q.length?`<ul class="list">${q.map(v=>`<li><span class="sp"><b>${pl(v.pid).n}</b> · ${v.type=="cx"?esc(v.txt)+" ("+sg(v.pts)+")":E[v.type]?E[v.type][1]+" ("+sg(E[v.type][2])+")":v.type}<small>Fra ${esc(nameOf(v.by))}${v.cm?" – "+esc(v.cm):""}</small></span><button class="btn btn-s btn-g" onclick="aprove('${v.id}')">Godkjenn</button><button class="btn btn-s btn-l" onclick="delVar('${v.id}')">Avvis</button></li>`).join("")}</ul>`:`<p class="sub" style="margin:0">Ingen saker venter.</p>`}</section>
+<section class="panel"><h2>Registrer hendelse</h2><label class="fl">Spiller<select id="ap">${opts()}</select></label>${[["o","Offensive prestasjoner"],["y","Gule kort"],["r","Røde kort"],["c","Konkurranser"]].map(([k,t])=>`<h3>${t}</h3><div class="evgrid">${EV.filter(e=>e[3]==k).map(e=>`<button class="evb k${k}" onclick="aadd('${e[0]}')"><span>${e[1]}</span><b>${sg(e[2])}</b></button>`).join("")}</div>`).join("")}</section>
+<section class="panel"><h2>Spillet</h2><label class="fl">Avspark<input id="ko" type="datetime-local" value="${KO().toLocaleString("sv-SE",{timeZone:"Europe/Oslo"}).replace(" ","T").slice(0,16)}"></label><div class="btnrow"><button class="btn btn-s" onclick="setKO()">Lagre avspark</button><button class="btn btn-s btn-l" onclick="gs({locked:!S.locked})">${S.locked?"Åpne laguttak":"Lås laguttak"}</button><button class="btn btn-s btn-g" onclick="publish()">Publiser lag og liga</button></div>
+<h3>Tilgjengelighet</h3><ul class="list">${P.map(p=>`<li>${av(p,34)}<span class="sp"><b>${p.n}</b><small>${out(p.id)?"Ute":avOf(p)+" %"}</small></span><button class="btn btn-s btn-l" onclick="setAv('${p.id}')">Endre %</button><button class="btn btn-s btn-l" onclick="togOut('${p.id}')">${out(p.id)?"Tilbake":"Ute"}</button></li>`).join("")}</ul></section>
+<section class="panel"><h2>Deltakere</h2><p class="sub">Hver deltaker velger sitt eget navn. Her retter du feil koblinger.</p><ul class="list">${people.map(x=>`<li><span class="sp">${esc(x.name||"Ukjent")}</span><select style="width:50%" onchange="assign('${x.uid}',this.value)"><option value="">Ikke koblet</option>${P.map(p=>`<option value="${p.id}" ${asg[x.uid]==p.id?"selected":""}>${p.n}</option>`).join("")}</select></li>`).join("")||"<li>Ingen har logget inn ennå.</li>"}</ul></section>
+<section class="panel"><h2>Profilbilder</h2><p class="sub">${esc(phInfo)}</p><button class="btn btn-s btn-l" onclick="loadPhotos()">Last bildene på nytt</button></section>
+<section class="panel"><h2>Registrerte hendelser</h2>${evs.length?`<ul class="list">${[...evs].sort((a,b)=>b.t-a.t).map(e=>`<li><span class="sp">${hm(e.t)} · <b>${pl(e.pid).n}</b> · ${evLabel(e)} (${sg(e.pts)})</span><button class="btn btn-s btn-l" onclick="delEv('${e.id}')">Slett</button></li>`).join("")}</ul>`:`<p class="sub">Ingen hendelser ennå.</p>`}<button class="btn btn-s" onclick="csv()" style="margin-top:12px">Last ned resultater (CSV)</button></section>`}};
+
+function editUI(){const c=cost(),left=24-c,nn=draft.picks.map(i=>pl(i).na),se=nn.some(x=>x=="SE"||x=="BOTH"),no=nn.some(x=>x=="NO"||x=="BOTH");
+return `<section class="panel"><label class="fl">Lagnavn<input id="tn" maxlength="30" value="${esc(draft.name)}" oninput="draft.name=this.value" placeholder="Gi laget et navn"></label>
+<div class="mt"><span>Budsjett igjen</span><b class="${left<0?"neg":""}">£${left.toFixed(1)}m</b></div><div class="mbar"><i class="${left<0?"over":""}" style="width:${Math.min(100,c/24*100)}%"></i></div>
+<div class="chips"><span class="chip${draft.picks.length==3?" ok":""}">${draft.picks.length} av 3 spillere</span><span class="chip${se?" ok":""}">🇸🇪 Svensk</span><span class="chip${no?" ok":""}">🇳🇴 Norsk</span><span class="chip${draft.cap?" ok":""}">Kaptein</span></div>
+${pitch(draft.picks,draft.cap,true)}${msg?`<p class="note${msgOk?" ok":""}">${esc(msg)}</p>`:""}</section>
+<section class="panel"><h2>Velg spillere</h2><p class="sub">Du er ${pl(asg[uid]).n} og kan ikke velge deg selv. Trykk på et navn for å lese speiderrapporten.</p><ul class="pick">${P.map(p=>{const s=draft.picks.includes(p.id),d=p.id==asg[uid];
+return `<li class="${s?"on":""}${d?" me":""}"><button class="pk-p" onclick="prof('${p.id}')">${av(p,46)}<span><b>${p.f} ${p.n}</b><small>${p.ty}</small>${mini(p)}</span></button><span class="pk-pr">£${p.pr.toFixed(1)}m</span>${d?`<span class="tag">Deg</span>`:`<button class="add${s?" rm":""}" onclick="tg('${p.id}')" aria-label="${s?"Fjern":"Legg til"} ${p.n}">${s?"−":"+"}</button>`}</li>`}).join("")}</ul></section>
+<div class="savebar"><button class="btn btn-g btn-w" onclick="save()">Lagre lag</button></div>`}
+function swapUI(){const m=window.MY;if(!m)return `<section class="panel"><h2>Mitt lag</h2><p class="sub" style="margin:0">Lagene er låst, og du rakk ikke å registrere et lag.</p></section>`;
+const open=Date.now()>=new Date(S.swap||"2026-12-31T22:00:00+01:00");let h=`<section class="panel"><h2>${esc(m.name)}</h2>${pitch(m.picks,m.cap,false)}</section>`;
+if(m.swap_at)return h+`<section class="panel"><p class="sub" style="margin:0">Du har brukt spillerbyttet ditt.</p></section>`;
+if(!open)return h+`<section class="panel"><h2>Spillerbytte</h2><p class="sub" style="margin:0">Fra kl. 22:00 kan du bytte ut én spiller, én gang.</p></section>`;
+const rest=P.filter(p=>!m.picks.includes(p.id)&&p.id!=asg[uid]&&!out(p.id));
+return h+`<section class="panel"><h2>Spillerbytte</h2><p class="sub">Ett bytte, kun én gang. Den nye spilleren teller fra byttet.</p><label class="fl">Ut<select id="so">${m.picks.map(i=>`<option value="${i}">${pl(i).n}</option>`).join("")}</select></label><label class="fl">Inn<select id="si">${rest.map(p=>`<option value="${p.id}">${p.n} (£${p.pr.toFixed(1)}m)</option>`).join("")}</select></label><button class="btn btn-g btn-w" onclick="doSwap()">Bytt spiller</button></section>`}
+
+function go(t){tab=t;render();scrollTo(0,0)}
+function render(auto){const ae=document.activeElement;if(auto&&ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&$("m").contains(ae))return;
+const keep={};document.querySelectorAll("main input[id],main select[id]").forEach(el=>keep[el.id]=el.value);
+{const tabs=["Oversikt","Mitt lag","Speiderrapport","Fantasy-ligaen","Livepoeng","Regelverk"].concat(isOwner?["Administrasjon"]:[]);
+$("nav").innerHTML=tabs.map(t=>`<button ${t==tab?'aria-current="page"':""} onclick="go('${t}')">${t}</button>`).join("");
+$("m").innerHTML=(V[tab]||V.Oversikt)();for(const id in keep){const el=$(id);if(el&&el.id!="tn")el.value=keep[id]}}}
+function tg(id){msg="";if(id==asg[uid]){msg="Du kan ikke velge deg selv.";return render()}const a=draft.picks;if(a.includes(id))draft.picks=a.filter(x=>x!=id);else if(a.length<3)draft.picks=[...a,id];else msg="Du har allerede tre spillere. Fjern én først.";if(!draft.picks.includes(draft.cap))draft.cap="";if(draft.picks.length==1&&!draft.cap)draft.cap=draft.picks[0];render()}
+function setCap(id){draft.cap=id;msg="";render()}
+function prof(id){const p=pl(id),n=(pub?.teams||[]).length,o=n?Math.round(pub.teams.filter(t=>t.picks.includes(id)).length/n*100)+" %":"–",c=n?Math.round(pub.teams.filter(t=>t.cap==id).length/n*100)+" %":"–";
+$("dlg").innerHTML=`<button class="close" onclick="$('dlg').close()" aria-label="Lukk">×</button>${scout(p,`<div class="own"><div><b>${o}</b><span>Eierandel</span></div><div><b>${c}</b><span>Kapteinsandel</span></div><div><b>${liveNow()?own(id):"–"}</b><span>Poeng</span></div></div>${n?"":`<p class="sub" style="margin:10px 0 0">Eierandel og kapteinsandel vises fra avspark.</p>`}`)}`;$("dlg").showModal();$("dlg").scrollTop=0}
+function photo(id){const p=pl(id);if(!PH[id])return prof(id);$("dlg").innerHTML=`<button class="close" onclick="$('dlg').close()" aria-label="Lukk">×</button><figure class="bigph" style="margin:0"><img src="${PH[id]}" alt="${p.n}"><p>${p.f} ${p.n}</p></figure>`;$("dlg").showModal()}
+function tm(i){const t=table()[i];$("dlg").innerHTML=`<button class="close" onclick="$('dlg').close()" aria-label="Lukk" style="background:rgba(55,0,60,.15);color:var(--pu)">×</button><div class="panel" style="margin:0"><h2>${esc(t.name)}</h2><p class="sub">Manager: ${esc(t.mgr)}${t.swap_at?" · byttet kl. "+hm(Date.parse(t.swap_at)):""}</p>${pitch(t.picks,t.cap,false)}<ul class="list" style="margin-top:14px"><li><span class="sp">Egne poeng</span><b>${t.o}</b></li><li><span class="sp">Spillerne</span><b>${t.pp}</b></li><li><span class="sp">Kapteinsbonus</span><b>${t.cb}</b></li><li><span class="sp"><b>Totalt</b></span><b>${t.tot}</b></li></ul></div>`;$("dlg").showModal()}
+$("dlg").addEventListener("click",e=>{if(e.target==$("dlg"))$("dlg").close()});
+
+const SB=supabase.createClient("https://bihgoqvdraejypujrsji.supabase.co","sb_publishable_gytffFCczfiM5Abn2RpI6A_yW9O2Dqd");
+const chk=r=>{if(r.error)alert(r.error.message);load()};
+const clr=(...ids)=>ids.forEach(i=>{const el=$(i);if(el)el.value=""});
+const gs=o=>SB.from("game").update(o).eq("id",1).then(chk);
+async function save(){const e=[],me=asg[uid];msgOk=false;
+if(locked())e.push("Lagene er låst.");if(!draft.name.trim())e.push("Gi laget et navn.");if(draft.picks.length!=3)e.push("Velg nøyaktig tre spillere.");if(draft.picks.includes(me))e.push("Du kan ikke velge deg selv.");if(cost()>24)e.push("Laget er over budsjett.");
+const nn=draft.picks.map(i=>pl(i).na);if(draft.picks.length==3&&!(nn.some(x=>x=="SE"||x=="BOTH")&&nn.some(x=>x=="NO"||x=="BOTH")))e.push("Laget må ha minst én fra Sverige og én fra Norge.");
+if(draft.picks.length&&!draft.picks.includes(draft.cap))e.push("Velg kaptein.");if(draft.picks.some(out))e.push("En av spillerne er markert ute.");
+if(e.length){msg=e.join(" ");return render()}
+const r=await SB.from("teams").upsert({uid,name:draft.name.trim(),picks:draft.picks,cap:draft.cap});if(r.error)msg="Kunne ikke lagre: "+r.error.message;else{msg="Laget er lagret. Du kan endre det fram til avspark.";msgOk=true}render()}
+function claim(id){if(!confirm("Er du "+pl(id).n+"? Valget kan ikke endres."))return;SB.from("profiles").update({player_id:id}).eq("id",uid).then(r=>{if(r.error)alert(r.error.code=="23505"?"Navnet er allerede valgt av noen andre.":r.error.message);load()})}
+function doSwap(){const m=window.MY,o=$("so").value,i=$("si").value;if(!i||!confirm("Bytte "+pl(o).n+" ut med "+pl(i).n+"? Du kan bare bytte én gang."))return;SB.from("teams").update({picks:m.picks.map(x=>x==o?i:x),cap:m.cap==o?i:m.cap}).eq("uid",uid).then(chk)}
+function assign(u,p){SB.from("profiles").update({player_id:p||null}).eq("id",u).then(chk)}
+function setKO(){const v=$("ko").value;if(v)gs({kickoff:new Date(v+":00"+(v.slice(5,7)>"03"&&v.slice(5,7)<"11"?"+02:00":"+01:00")).toISOString()})}
+function setAv(id){const x=[100,75,50,0];SB.from("players").update({av:x[(x.indexOf(avOf(pl(id)))+1)%4]}).eq("id",id).then(chk)}
+function togOut(id){SB.from("players").update({out:!out(id)}).eq("id",id).then(chk)}
+function aadd(type){const p=$("ap").value;SB.from("events").insert({pid:p,type}).then(r=>{if(r.error)alert(r.error.message);load()})}
+function vsend(){SB.from("var_queue").insert({pid:$("vp").value,type:$("vt").value,cm:$("vc").value.trim()||null}).then(r=>{if(r.error)return alert(r.error.message);clr("vc");alert("Sendt til VAR.");load()})}
+function vcustom(){const pid=$("cp").value,txt=$("ct").value.trim(),pts=parseInt($("cn").value,10);if(!txt||!pts||pts<-10||pts>10)return alert("Skriv hva som skjedde, og et poengtall fra −10 til 10 (ikke 0).");SB.from("var_queue").insert({pid,type:"cx",txt,pts}).then(r=>{if(r.error)return alert(r.error.message);clr("ct","cn");alert("Sendt til Michael.");load()})}
+function vhurt(){const pid=$("hp").value;if(!confirm("Melde at "+pl(pid).n+" såret deg? Du kan bare gjøre dette én gang."))return;SB.from("var_queue").insert({pid,type:"hu"}).then(r=>{if(r.error)return alert(r.error.code=="23505"?"Du har allerede brukt den i kveld.":r.error.message);alert("Sendt til Michael.");load()})}
+function aprove(id){const v=vars.find(x=>x.id==id);SB.from("events").insert({pid:v.pid,type:v.type,txt:v.txt,pts:v.type=="cx"?v.pts:undefined}).then(async r=>{if(r.error)return alert(r.error.message);await SB.from("var_queue").update({status:"approved"}).eq("id",id);load()})}
+function delVar(id){SB.from("var_queue").update({status:"rejected"}).eq("id",id).then(chk)}
+function delEv(id){if(confirm("Slette hendelsen? Poengene korrigeres automatisk."))SB.from("events").delete().eq("id",id).then(chk)}
+function publish(){if(confirm("Publisere alle lag og låse laguttaket?"))gs({published:true,locked:true})}
+function csv(){const t=table();const s="plass,lag,manager,egne,lagpoeng,kaptein,total\n"+t.map((x,i)=>[i+1,'"'+x.name.replace(/"/g,'""')+'"',x.mgr,x.o,x.pp,x.cb,x.tot].join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+s],{type:"text/csv"}));a.download="nyttarsfantasy.csv";a.click()}
+async function logout(){if(!confirm("Logge ut?"))return;await SB.auth.signOut();location.reload()}
+async function loadPhotos(){phInfo="Laster…";const r=await SB.from("photos").select("id,img");
+if(r.error){phInfo="Fant ikke bildene: "+r.error.message+". Kjør photos.sql i Supabase.";render(true);return}
+const n={};(r.data||[]).forEach(x=>{if(x.img)n[x.id]=x.img});PH=n;const c=Object.keys(PH).length;
+phInfo=c?`${c} av ${P.length} bilder lastet${c<P.length?". Mangler: "+P.filter(p=>!PH[p.id]).map(p=>p.n).join(", "):"."}`:"Tabellen finnes, men er tom. Kjør photos.sql i Supabase.";render(true)}
+async function load(){const[g,pf,pr,ev,vr,tm]=await Promise.all([SB.from("game").select().eq("id",1).single(),SB.from("public_claims").select("uid,player_id"),SB.from("players").select(),SB.from("events").select().order("t"),SB.from("var_queue").select(),SB.from("teams").select()]);
+S={swap:g.data?.swap_time,kickoff:g.data?.kickoff,locked:g.data?.locked,published:g.data?.published,av:Object.fromEntries((pr.data||[]).map(x=>[x.id,x.av])),out:(pr.data||[]).filter(x=>x.out).map(x=>x.id)};
+asg=Object.fromEntries((pf.data||[]).filter(x=>x.player_id).map(x=>[x.uid,x.player_id]));if(isOwner){const pp=await SB.from("profiles").select("id,name");people=(pp.data||[]).map(x=>({uid:x.id,name:x.name}))}
+evs=(ev.data||[]).map(e=>({...e,t:Date.parse(e.t)}));vars=vr.data||[];
+const mine=uid?(tm.data||[]).find(t=>t.uid==uid):null;window.MY=mine;if(mine&&!draft.picks.length&&!draft.name)draft={name:mine.name,me:"",picks:mine.picks,cap:mine.cap};
+pub=liveNow()?{teams:(tm.data||[]).filter(t=>asg[t.uid]).map(t=>({...t,me:asg[t.uid],mgr:pl(asg[t.uid]).n}))}:null;render(true)}
+function loginUI(){return `<section class="login"><div class="panel"><h2>Logg inn</h2><p class="sub">Første gang skriver du fornavn, e-post og et passord du finner på, og trykker Opprett konto. Neste gang holder det med e-post og passord.</p><label class="fl">Fornavn (bare ved ny konto)<input id="an" autocomplete="given-name"></label><label class="fl">E-post<input id="ae" type="email" autocomplete="email"></label><label class="fl">Passord (minst 6 tegn)<input id="ap2" type="password" autocomplete="current-password"></label><div class="cta" style="margin-top:4px"><button class="btn btn-g" onclick="auth('in')">Logg inn</button><button class="btn btn-l" onclick="auth('up')">Opprett konto</button></div><div id="am" class="err" hidden></div></div></section>`}
+async function auth(k){const e=$("ae").value.trim(),p=$("ap2").value,n=$("an").value.trim(),am=$("am");if(k=="up"&&!n){am.hidden=false;am.textContent="Skriv fornavnet ditt for å opprette konto.";return}
+const r=k=="up"?await SB.auth.signUp({email:e,password:p,options:{data:{name:n}}}):await SB.auth.signInWithPassword({email:e,password:p});
+if(r.error){am.hidden=false;am.textContent=r.error.message=="Invalid login credentials"?"Feil e-post eller passord.":r.error.message;return}if(!r.data.session){am.hidden=false;am.textContent="Kontoen er laget, men Supabase krever e-postbekreftelse. Administrator må slå av Confirm email.";return}location.hash="mitt-lag";location.reload()}
+(async()=>{if(location.hash=="#mitt-lag"){tab="Mitt lag";history.replaceState(null,"",location.pathname)}const{data:{session}}=await SB.auth.getSession();
+if(session){uid=session.user.id;$("lo").textContent="Logg ut";const pf=await SB.from("profiles").select("is_admin").eq("id",uid).single();isOwner=!!pf.data?.is_admin}
+loadPhotos();render();await load();
+let t;const ld=()=>{clearTimeout(t);t=setTimeout(load,400)};SB.channel("all").on("postgres_changes",{event:"*",schema:"public"},ld).subscribe();setInterval(load,20000);setInterval(()=>{if(tab=="Oversikt")render(true)},30000)})();
+</script></body></html>
